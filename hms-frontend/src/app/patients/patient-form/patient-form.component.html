@@ -1,0 +1,91 @@
+<div class="page-wrapper">
+  <div class="form-box">
+    <h2>{{ isEditMode ? 'Edit Patient' : 'Add New Patient' }}</h2>
+
+    <div class="alert success" *ngIf="successMsg">{{ successMsg }}</div>
+    <div class="alert error" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+    <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Registration Number *</label>
+          <input type="text" formControlName="registrationNumber" placeholder="e.g. REG001" [class.disabled-field]="isEditMode" />
+          <span class="error-text" *ngIf="f['registrationNumber'].touched && f['registrationNumber'].errors?.['required']">Registration number is required.</span>
+        </div>
+
+        <div class="form-group">
+          <label>Patient Name *</label>
+          <input type="text" formControlName="patientName" placeholder="Full name" />
+          <span class="error-text" *ngIf="f['patientName'].touched && f['patientName'].errors?.['required']">Patient name is required.</span>
+          <span class="error-text" *ngIf="f['patientName'].touched && f['patientName'].errors?.['doubleSpace']">Name should not contain two consecutive spaces.</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Age *</label>
+          <input type="number" formControlName="age" placeholder="Age" />
+          <span class="error-text" *ngIf="f['age'].touched && f['age'].errors?.['required']">Age is required.</span>
+          <span class="error-text" *ngIf="f['age'].touched && (f['age'].errors?.['min'] || f['age'].errors?.['max'])">Age must be between 0 and 150.</span>
+        </div>
+
+        <div class="form-group">
+          <label>Blood Group *</label>
+          <select formControlName="bloodGroup">
+            <option value="">-- Select --</option>
+            <option *ngFor="let bg of bloodGroups" [value]="bg">{{ bg }}</option>
+          </select>
+          <span class="error-text" *ngIf="f['bloodGroup'].touched && f['bloodGroup'].errors?.['required']">Blood group is required.</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Gender *</label>
+          <select formControlName="gender">
+            <option value="">-- Select --</option>
+            <option *ngFor="let g of genders" [value]="g">{{ g }}</option>
+          </select>
+          <span class="error-text" *ngIf="f['gender'].touched && f['gender'].errors?.['required']">Gender is required.</span>
+        </div>
+
+        <div class="form-group">
+          <label>Ward Number *</label>
+          <input type="text" formControlName="wardNumber" placeholder="e.g. W101" />
+          <span class="error-text" *ngIf="f['wardNumber'].touched && f['wardNumber'].errors?.['required']">Ward number is required.</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Doctor Name *</label>
+          <input type="text" formControlName="doctorName" placeholder="Assigned doctor" />
+          <span class="error-text" *ngIf="f['doctorName'].touched && f['doctorName'].errors?.['required']">Doctor name is required.</span>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="text" formControlName="phone" placeholder="10-digit mobile number" />
+          <span class="error-text" *ngIf="f['phone'].touched && f['phone'].errors?.['required']">Phone number is required.</span>
+          <span class="error-text" *ngIf="f['phone'].touched && f['phone'].errors?.['pattern']">Enter a valid 10-digit number starting with 6, 7, 8, or 9.</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label>Email Address *</label>
+          <input type="email" formControlName="email" placeholder="patient@example.com" />
+          <span class="error-text" *ngIf="f['email'].touched && f['email'].errors?.['required']">Email is required.</span>
+          <span class="error-text" *ngIf="f['email'].touched && f['email'].errors?.['email']">Enter a valid email address.</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-submit" [disabled]="loading">
+          {{ loading ? 'Saving...' : (isEditMode ? 'Update Patient' : 'Add Patient') }}
+        </button>
+        <button type="button" class="btn-cancel" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

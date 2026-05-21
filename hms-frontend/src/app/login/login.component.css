@@ -1,0 +1,61 @@
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f2f5;
+}
+
+.login-box {
+  background: #fff;
+  padding: 36px 32px;
+  border-radius: 8px;
+  width: 360px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+  font-size: 18px;
+  color: #1e3a5f;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 10px;
+  background: #1e3a5f;
+  color: #fff;
+  font-size: 14px;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+button[type="submit"]:disabled {
+  background: #aaa;
+}
+
+.hint {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 11px;
+  color: #888;
+}
