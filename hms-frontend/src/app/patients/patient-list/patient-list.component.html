@@ -1,0 +1,67 @@
+<div class="page-wrapper">
+  <div class="top-bar">
+    <h2>Patient Records</h2>
+    <div>
+      <button class="btn-add" (click)="router.navigate(['/patients/add'])">+ Add Patient</button>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="alert success" *ngIf="successMsg">{{ successMsg }}</div>
+  <div class="alert error" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+  <table *ngIf="patients.length > 0; else noData">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Reg No.</th>
+        <th>Patient Name</th>
+        <th>Age</th>
+        <th>Blood Group</th>
+        <th>Gender</th>
+        <th>Ward</th>
+        <th>Doctor</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of patients; let i = index">
+        <td>{{ currentPage * pageSize + i + 1 }}</td>
+        <td>{{ p.registrationNumber }}</td>
+        <td>{{ p.patientName }}</td>
+        <td>{{ p.age }}</td>
+        <td>{{ p.bloodGroup }}</td>
+        <td>{{ p.gender }}</td>
+        <td>{{ p.wardNumber }}</td>
+        <td>{{ p.doctorName }}</td>
+        <td>{{ p.phone }}</td>
+        <td>{{ p.email }}</td>
+        <td>
+          <button class="btn-edit" (click)="editPatient(p.id)">Edit</button>
+          <button class="btn-delete" (click)="deletePatient(p)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noData>
+    <p class="no-data">No patients found. Click "+ Add Patient" to add one.</p>
+  </ng-template>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 0">Prev</button>
+    <button
+      *ngFor="let p of pageNumbers"
+      (click)="goToPage(p)"
+      [class.active]="p === currentPage">
+      {{ p + 1 }}
+    </button>
+    <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages - 1">Next</button>
+  </div>
+
+  <p class="total-info" *ngIf="totalElements > 0">
+    Showing page {{ currentPage + 1 }} of {{ totalPages }} ({{ totalElements }} total records)
+  </p>
+</div>
